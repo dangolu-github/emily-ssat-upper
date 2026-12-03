@@ -117,9 +117,13 @@
     box.classList.remove('lc-measure');
   }
   var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { fit(e.target); }); }) : null;
+  function inked() {
+    return !!document.querySelector('#ink-stage,#readonly-ink,#html-ink-data-v2,script[data-paper-launch],.ink-layer') ||
+      [].some.call(document.querySelectorAll('style'), function (s) { return s.textContent.indexOf('.ink-layer{') >= 0; });
+  }
   function scan() {
-    if (document.querySelector('#ink-stage,#readonly-ink,#html-ink-data-v2,script[data-paper-launch]')) return;
-    document.querySelectorAll('.reading-passage.lined,.reading-passage.poem,.source-reading').forEach(function (box) {
+    if (inked()) return;
+    document.querySelectorAll('.reading-passage.lined,.reading-passage.poem,.source-reading,.punit,.passage').forEach(function (box) {
       if (box.__lcOn || !rowsOf(box).length) return;
       box.__lcOn = 1;
       box.classList.add('lc-fit');
