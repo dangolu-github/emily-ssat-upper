@@ -267,14 +267,7 @@ main.split{display:block;padding:0 14px 20px}
 @media screen and (max-width:767px){.topbar .subtitle{display:none}.topbar header h1{font-size:19px}.utabs{margin:4px 0 6px}.utabs a{padding:5px 9px}}
 </style>
 <style id="c08-phone-flow">
-/* Phones: the printed 74-character lines are too long for the pane, so let them flow as one paragraph;
-   every fifth line number stays as a small inline marker so line references still work. */
-@media screen and (max-width:1279px){
-.pane-passages .source-reading .lined .line{display:inline;padding-left:0;position:static}
-.pane-passages .source-reading .lined .ln{position:static;display:inline-block;width:auto;min-width:0;margin:0 4px 0 2px;font-size:10.5px;line-height:1;vertical-align:super;color:#7a8a87}
-.pane-passages .source-reading .lined .ln:empty{display:none}
-.pane-passages .source-reading .lined{font-size:16px;line-height:1.65}
-}
+.pane-passages .source-reading .lined .line{padding-left:3.1em;text-indent:-.7em}
 </style>
 <style id="c13">
 .notsame{font:14.5px/1.5 Arial,sans-serif;color:#435b60;margin:6px 0 0}
@@ -369,4 +362,4 @@ main.split{display:block;padding:0 14px 20px}
   var T=false;window.addEventListener('beforeprint',function(){document.querySelectorAll(T?'details':'details.vocab-toggle').forEach(function(d){d.open=true})});
   var h=(location.hash||'').replace('#unit-','');showUnit("1");
 })();
-</script></body></html>
+</script><script src="../assets/line-copy.js?v=20261203"></script></body></html>

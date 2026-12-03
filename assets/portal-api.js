@@ -31,3 +31,4 @@
   retry.addEventListener('click',restoreDevice);window.addEventListener('online',()=>{if(!authenticated)restoreDevice();});
   logout.addEventListener('click',forget);window.EmilyAPI={call:api,signedIn:()=>authenticated};paint();restoreDevice();
 })();
+(function(){if(window.__lineCopy)return;const me=document.currentScript,s=document.createElement('script');s.src=new URL('line-copy.js?v=20261203',me&&me.src||new URL('../assets/',location.href)).href;document.head.append(s);})();
