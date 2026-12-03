@@ -4,6 +4,7 @@
   window.__lineCopy = 1;
   var NUM = '.ln,.lnm,.lnum,.line-number,.ann-tag,sup,script,style,[data-nocopy],[aria-hidden="true"]';
   var ROW = '.line,.poem-line,.pl,.lr';
+  var LN = '.ln,.lnm,.lnum,.line-number';
   var css = document.createElement('style');
   css.id = 'line-copy-style';
   css.textContent = '.ln,.lnm,.lnum,.line-number{-webkit-user-select:none;user-select:none}' +
@@ -54,7 +55,7 @@
   function plain(range) {
     var root = range.commonAncestorContainer;
     if (root.nodeType !== 1) root = root.parentNode;
-    var touches = root.closest(ROW) || [].some.call(root.querySelectorAll(ROW), function (r) { return range.intersectsNode(r); });
+    var touches = root.closest(ROW) || root.closest(LN) || [].some.call(root.querySelectorAll(ROW + ',' + LN), function (r) { return range.intersectsNode(r); });
     if (!touches) return null;
     blockCache = new Map();
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), node, out = '', prev = null;
@@ -74,7 +75,7 @@
         t = t.replace(/^ +/, '');
         var sep;
         if (prev.row && row && sameParagraph(prev.unit, unit)) sep = verse(unit.parentNode) ? '\n' : (/[A-Za-z]-$/.test(out) && /^[a-z]/.test(t) ? '' : ' ');
-        else sep = prev.row || row ? '\n\n' : '\n';
+        else sep = prev.row || row || (prev.unit.tagName === 'P' && unit.tagName === 'P') ? '\n\n' : '\n';
         if (out) out += sep;
       }
       out += t;
